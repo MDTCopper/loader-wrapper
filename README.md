@@ -27,7 +27,7 @@
 ./gradlew jar
 ```
 
-On Windows use `gradlew.bat`. The jar lands in `build/libs/loader-wrapper-0.1.0.jar`.
+On Windows use `gradlew.bat`. The jar lands in `build/libs/loader-wrapper-0.2.0.jar`.
 
 JDK 17 is required; the loader artifact it compiles against (`com.github.MDTCopper.loader:standalone`) is resolved from JitPack, or from `mavenLocal()` if you published it there.
 
@@ -36,7 +36,7 @@ JDK 17 is required; the loader artifact it compiles against (`com.github.MDTCopp
 The host adds these three arguments to the ones it already passes to the bridge (`-G`, `-D`, `-C`, `--java`, `--bridge-jar`, `--arc-lib`, …):
 
 ```
---loader-jar <...>/loader-wrapper-0.1.0.jar
+--loader-jar <...>/loader-wrapper-0.2.0.jar
 --loader-jar <...>/standalone-snapshot.jar
 --main copper.wrapper.Main
 ```

@@ -27,7 +27,7 @@
 ./gradlew jar
 ```
 
-Windows 上用 `gradlew.bat`。产物在 `build/libs/loader-wrapper-0.1.0.jar`。
+Windows 上用 `gradlew.bat`。产物在 `build/libs/loader-wrapper-0.2.0.jar`。
 
 需要 JDK 17；它编译针对的 loader 构件（`com.github.MDTCopper.loader:standalone`）从 JitPack 解析，如果你发布到过 `mavenLocal()` 也可以从那里拿。
 
@@ -36,7 +36,7 @@ Windows 上用 `gradlew.bat`。产物在 `build/libs/loader-wrapper-0.1.0.jar`�
 宿主在原本就给桥的那些参数（`-G`、`-D`、`-C`、`--java`、`--bridge-jar`、`--arc-lib`……）之外，再加下面三行：
 
 ```
---loader-jar <...>/loader-wrapper-0.1.0.jar
+--loader-jar <...>/loader-wrapper-0.2.0.jar
 --loader-jar <...>/standalone-snapshot.jar
 --main copper.wrapper.Main
 ```
