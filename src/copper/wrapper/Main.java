@@ -1,6 +1,6 @@
 package copper.wrapper;
 
-import copper.launch.JvmLauncher;
+import copper.standalone.Launcher;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -10,7 +10,7 @@ import java.util.List;
  * The injected loader the bridge runs instead of its own JVM entry point.
  *
  * <p>The bridge hands over one classpath and the game's own arguments, so this turns both into the copper
- * loader's command line and runs the loader's desktop entry point with it. Only that entry point and its
+ * loader's command line and runs the loader's standalone entry point with it. Only that entry point and its
  * flags are relied on: the platform, the containers and the mod lifecycle stay the loader's business, so
  * nothing here has to follow them when they change.</p>
  */
@@ -24,7 +24,7 @@ public class Main {
 
     public static void main(String[] args) {
         LoaderArgs parsed = LoaderArgs.parse(args);
-        JvmLauncher.main(commandLine(parsed.classpath, parsed.rest));
+        Launcher.main(commandLine(parsed.classpath, parsed.rest));
     }
 
     /**

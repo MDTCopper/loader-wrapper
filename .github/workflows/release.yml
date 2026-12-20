@@ -22,19 +22,19 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      # build.gradle 里 compileOnly 的 loader 桌面 jar 在 JitPack 上取不到
+      # build.gradle 里 compileOnly 的 loader standalone jar 在 JitPack 上取不到
       # （实测 404 Tag or commit not found），所以直接从 loader 的 release 资产取，
       # 配一个极简 POM 装进 mavenLocal —— build.gradle 的 repositories 里它排第一
-      - name: 把 loader 桌面 jar 装进 mavenLocal
+      - name: 把 loader standalone jar 装进 mavenLocal
         run: |
           loader_version=$(sed -n "s/.*loaderVersion = '\([^']*\)'.*/\1/p" build.gradle | head -n1)
           echo "编译针对的 loader 版本：$loader_version"
-          dest="$HOME/.m2/repository/com/github/MDTCopper/loader/desktop/$loader_version"
+          dest="$HOME/.m2/repository/com/github/MDTCopper/loader/standalone/$loader_version"
           mkdir -p "$dest"
-          curl -fsSL -o "$dest/desktop-$loader_version.jar" \
-            "https://github.com/MDTCopper/loader/releases/download/$loader_version/desktop-$loader_version.jar"
-          printf '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>com.github.MDTCopper.loader</groupId><artifactId>desktop</artifactId><version>%s</version><packaging>jar</packaging></project>\n' \
-            "$loader_version" > "$dest/desktop-$loader_version.pom"
+          curl -fsSL -o "$dest/standalone-$loader_version.jar" \
+            "https://github.com/MDTCopper/loader/releases/download/$loader_version/standalone-$loader_version.jar"
+          printf '<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>com.github.MDTCopper.loader</groupId><artifactId>standalone</artifactId><version>%s</version><packaging>jar</packaging></project>\n' \
+            "$loader_version" > "$dest/standalone-$loader_version.pom"
 
       - name: 构建
         run: |

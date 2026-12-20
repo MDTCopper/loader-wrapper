@@ -14,13 +14,13 @@ repositories {
 }
 
 ext {
-    // The loader the wrapper compiles against. Only its desktop entry point is used, so this is the one
+    // The loader the wrapper compiles against. Only its standalone entry point is used, so this is the one
     // artifact the wrapper needs; it is published from the loader's own repository.
-    loaderVersion = '0.2.0'
+    loaderVersion = 'snapshot'
 }
 
 dependencies {
-    compileOnly "com.github.MDTCopper.loader:desktop:$loaderVersion"
+    compileOnly "com.github.MDTCopper.loader:standalone:$loaderVersion"
 }
 
 java {
